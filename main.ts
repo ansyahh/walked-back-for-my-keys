@@ -20,6 +20,15 @@ const timeline: Beat[] = [
   { moment: "the penalty", text: "and had to go back for my house keys." },
 ];
 
+// The beats only work in this order — the realization has to land
+// after the effort, or there is no joke — so pin the sequence down
+// before assembling, and refuse to build a shuffled excuse.
+const expectedOrder = ["apology", "the problem", "the effort", "the realization", "the penalty"];
+const actualOrder = timeline.map((beat) => beat.moment);
+if (actualOrder.join("|") !== expectedOrder.join("|")) {
+  throw new Error(`beats out of order: ${actualOrder.join(", ")}`);
+}
+
 const excuse = timeline.map((beat) => beat.text).join(" ");
 
 // The bounty caps the line at 160 characters and the gate accepts
